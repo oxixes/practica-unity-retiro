@@ -98,10 +98,6 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ss]tate[Tt]est[Ss]cene/*
 
-# Screenshots captured by tooling
-/[Aa]ssets/Screenshots/
-/[Aa]ssets/Screenshots.meta
-
 # Restos de la build WebGL (Burst) que Unity deja en la raíz
 /[Dd]ata/
 
