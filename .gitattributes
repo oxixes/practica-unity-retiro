@@ -16,3 +16,6 @@
 *.wav filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
 *.ogg filter=lfs diff=lfs merge=lfs -text
+
+# Terrain data is binary and large
+Assets/Scenes/*_Terreno.asset filter=lfs diff=lfs merge=lfs -text
