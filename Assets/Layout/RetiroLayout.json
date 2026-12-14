@@ -61,7 +61,7 @@
     { "name": "Gruta artificial", "x": 94, "z": 156, "rx": 7, "rz": 7, "mat": "gravel" }
   ],
   "rects": [
-    { "name": "Monumento a Alfonso XII", "x0": 62, "z0": -32, "x1": 108, "z1": 40, "mat": "paving" },
+    { "name": "Monumento a Alfonso XII", "x0": 62, "z0": -34, "x1": 116, "z1": 42, "mat": "paving" },
     { "name": "Casa de Vacas", "x0": 20, "z0": 198, "x1": 64, "z1": 260, "mat": "paving" },
     { "name": "Embarcadero", "x0": -36, "z0": 142, "x1": 8, "z1": 168, "mat": "paving" },
     { "name": "Quioscos de la orilla sur", "x0": -60, "z0": -170, "x1": 50, "z1": -154, "mat": "gravel" }
