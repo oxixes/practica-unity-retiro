@@ -34,7 +34,7 @@ namespace Retiro
         [Serializable] public class PlazaDef { public string name, mat; public float x, z, rx, rz; }
         [Serializable] public class RectDef { public string name, mat; public float x0, z0, x1, z1; }
         [Serializable] public class PointDef { public string name; public float x, z; }
-        [Serializable] public class PoiDef { public string id, name, subtitle, landmark, text; public float x, z, rot, markerH; }
+        [Serializable] public class PoiDef { public string id, name, subtitle, landmark, text; public float x, z, rot, markerH, sx, sz, syaw; }
         [Serializable] public class PropDef { public string prefab; public float x, z, rot; }
 
         public static RetiroLayout Parse(string json) => JsonUtility.FromJson<RetiroLayout>(json);

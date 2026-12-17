@@ -81134,6 +81134,115 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2352580032764923435, guid: df14403a249911c418da416504102acb, type: 3}
   m_PrefabInstance: {fileID: 1063483684}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1067457218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1067457221}
+  - component: {fileID: 1067457220}
+  - component: {fileID: 1067457219}
+  m_Layer: 0
+  m_Name: Sistemas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1067457219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067457218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42711d587b0ba2b41bbbfcda9e8316b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Retiro.FastTravel
+  destinations:
+  - id: hernani
+    name: Puerta de Hernani
+    position: {x: -90, y: 0.1, z: 384}
+    yaw: 0
+  - id: templete
+    name: "Templete de M\xFAsica"
+    position: {x: -22, y: 0.1, z: 254}
+    yaw: 0
+  - id: casavacas
+    name: Casa de Vacas
+    position: {x: 42, y: 0.1, z: 203}
+    yaw: 0
+  - id: embarcadero
+    name: Embarcadero
+    position: {x: -16, y: 0.1, z: 146}
+    yaw: 0
+  - id: galapagos
+    name: "Fuente de los Gal\xE1pagos"
+    position: {x: -84, y: 0.1, z: 184}
+    yaw: 0
+  - id: estanque
+    name: Estanque Grande
+    position: {x: -79, y: 0.1, z: 0}
+    yaw: 90
+  - id: alcachofa
+    name: Fuente de la Alcachofa
+    position: {x: -82, y: 0.1, z: -164}
+    yaw: 180
+  - id: cajal
+    name: "Monumento a Santiago Ram\xF3n y Cajal"
+    position: {x: 203, y: 0.1, z: -121}
+    yaw: 180
+  - id: sardana
+    name: Monumento a la Sardana
+    position: {x: 168, y: 0.1, z: -35}
+    yaw: 180
+  - id: alfonso
+    name: Monumento a Alfonso XII
+    position: {x: 66, y: 0.1, z: 4}
+    yaw: 90
+  - id: martinezcampos
+    name: "Monumento al General Mart\xEDnez Campos"
+    position: {x: 237, y: 0.1, z: 12}
+    yaw: 90
+  - id: quintero
+    name: "Monumento a los Hermanos \xC1lvarez Quintero"
+    position: {x: 185, y: 0.1, z: 232}
+    yaw: 180
+  fadeOut: 0.35
+  hold: 0.15
+  fadeIn: 0.45
+--- !u!114 &1067457220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067457218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c28ef01b4a809004888ba5fdbb50825e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Retiro.ScreenFader
+--- !u!4 &1067457221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067457218}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1067748257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -165901,3 +166010,4 @@ SceneRoots:
   - {fileID: 232284869}
   - {fileID: 1704359359}
   - {fileID: 995429607}
+  - {fileID: 1067457221}
