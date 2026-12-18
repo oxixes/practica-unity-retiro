@@ -11,5 +11,9 @@ namespace Retiro
         public static bool Travelling;
 
         public static bool BlocksMovement => MenuOpen || Inspecting || Travelling;
+
+        /// <summary>The project enters Play Mode without domain reload, so static state is reset explicitly.</summary>
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetState() => MenuOpen = Inspecting = Travelling = false;
     }
 }
