@@ -4,7 +4,7 @@
   "northOffset": 14.6,
   "bounds": { "x0": -100, "z0": -186, "x1": 272, "z1": 392 },
   "terrain": { "x0": -170, "z0": -250, "x1": 350, "z1": 460 },
-  "spawn": { "x": -90, "z": 386, "yaw": 180 },
+  "spawn": { "x": -82, "z": 382, "yaw": 180 },
   "pond": { "name": "Estanque Grande", "x0": -72, "z0": -142, "x1": 62, "z1": 142, "water": -0.6, "floor": -1.8 },
   "paths": [
     { "name": "Paseo del Salón del Estanque", "kind": "paseo", "w": 14, "pts": [-81, -178, -81, 190] },

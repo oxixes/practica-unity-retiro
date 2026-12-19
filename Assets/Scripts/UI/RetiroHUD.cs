@@ -64,7 +64,6 @@ namespace Retiro
             it.ViewClosed += () => FadeCard(0, 0.2f);
             if (FastTravel.Instance) FastTravel.Instance.Arrived += d => ShowToast($"Has llegado a <b>{d.name}</b>");
             foreach (var poi in PointOfInterest.All) AddMinimapIcon(poi);
-            ShowToast("Bienvenido al <b>Parque del Buen Retiro</b>");
         }
 
         // ------------------------------------------------------------------ build
@@ -92,11 +91,11 @@ namespace Retiro
             var rt = panel.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1, 1);
             rt.anchoredPosition = new Vector2(-32, -32);
-            rt.sizeDelta = new Vector2(300, 0);
+            rt.sizeDelta = new Vector2(380, 0);
             UIFactory.Stack(panel.gameObject, 20, 2);
             UIFactory.Label(rt, "Titulo", "LUGARES VISTOS", 17, UIFactory.Accent, TextAnchor.UpperRight, FontStyle.Bold);
             progressText = UIFactory.Label(rt, "Cuenta", "", 34, Color.white, TextAnchor.UpperRight, FontStyle.Bold);
-            hintText = UIFactory.Label(rt, "Atajos", "[1]-[0] viajar a un lugar", 18, UIFactory.Muted, TextAnchor.UpperRight);
+            hintText = UIFactory.Label(rt, "Atajos", "[M] mapa  ·  [H] ayuda  ·  [1]-[0] viajar", 18, UIFactory.Muted, TextAnchor.UpperRight);
         }
 
         void BuildCrosshair()
@@ -262,7 +261,7 @@ namespace Retiro
                 areaText.text = Zones.Area(p);
             }
             float edge = Zones.DistanceToEdge(p);
-            bool nearEdge = edge < 10;
+            bool nearEdge = edge < 4;
             zonePanel.color = nearEdge ? new Color(0.35f, 0.2f, 0.05f, 0.85f) : UIFactory.PanelColor;
             coordText.text = nearEdge
                 ? "<color=#FFBD4D>Límite de la zona visitable</color>"
