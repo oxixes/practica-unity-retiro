@@ -102,8 +102,8 @@ namespace Retiro
                 "la cámara lo encuadra y aparece su ficha. El rombo pasa a verde cuando ya lo has visto.",
                 24, Color.white, TextAnchor.UpperCenter).lineSpacing = 1.15f;
             UIFactory.Label(rt, "Controles",
-                "<b>WASD</b> o flechas: caminar   ·   <b>ratón</b> o <b>← →</b>: mirar   ·   <b>Mayús</b>: correr\n" +
-                "<b>E</b> o <b>clic</b>: ver   ·   <b>M</b>: mapa y viaje rápido   ·   <b>1–0</b>: ir a un lugar   ·   <b>H</b>: ayuda",
+                "<b>WASD</b> o flechas: caminar   ·   <b>ratón</b> o flechas laterales: mirar   ·   <b>Mayús</b>: correr\n" +
+                "<b>E</b> o <b>clic</b>: ver   ·   <b>M</b>: mapa y viaje rápido   ·   <b>1-0</b>: ir a un lugar   ·   <b>H</b>: ayuda",
                 21, UIFactory.Muted, TextAnchor.UpperCenter).lineSpacing = 1.3f;
             var go = Button(rt, "Empezar", "", 0, Begin, UIFactory.Accent);
             go.gameObject.AddComponent<LayoutElement>().minHeight = 70;
@@ -125,10 +125,10 @@ namespace Retiro
             UIFactory.Stack(panel.gameObject, 40, 10);
             UIFactory.Label(rt, "Titulo", "Ayuda", 44, Color.white, style: FontStyle.Bold);
             Section(rt, "MOVERSE",
-                "<b>W A S D</b> o <b>↑ ↓</b>: caminar        <b>Mayús</b>: correr\n" +
-                "<b>Ratón</b> (clic para capturarlo) o <b>← →</b>: girar la vista\n" +
+                "<b>W A S D</b> o <b>flechas arriba/abajo</b>: caminar        <b>Mayús</b>: correr\n" +
+                "<b>Ratón</b> (clic para capturarlo) o <b>flechas izquierda/derecha</b>: girar la vista\n" +
                 "<b>M</b>: mapa con todos los lugares; haz clic en uno para viajar hasta él\n" +
-                "<b>1 2 3 … 0</b>: viaje directo a los diez primeros lugares del recorrido");
+                "<b>1 2 3 ... 0</b>: viaje directo a los diez primeros lugares del recorrido");
             Section(rt, "VER",
                 "Mira hacia un lugar señalado con un rombo. Cuando la retícula muestre un aro y aparezca\n" +
                 "<b>[E] Ver</b>, pulsa <b>E</b> o haz <b>clic</b>. <b>E</b>, clic o <b>Esc</b> cierran la ficha.");
