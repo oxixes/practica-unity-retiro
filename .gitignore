@@ -101,3 +101,10 @@ InitTestScene*.unity*
 # Screenshots captured by tooling
 /[Aa]ssets/Screenshots/
 /[Aa]ssets/Screenshots.meta
+
+# Restos de la build WebGL (Burst) que Unity deja en la raíz
+/[Dd]ata/
+
+# Copia de escena que Unity guarda tras un cierre inesperado
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
