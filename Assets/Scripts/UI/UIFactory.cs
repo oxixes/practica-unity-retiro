@@ -166,6 +166,7 @@ namespace Retiro
             s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             s.referenceResolution = new Vector2(1920, 1080);
             s.matchWidthOrHeight = 0.5f;
+            go.AddComponent<CanvasAspect>();
             return c;
         }
     }
