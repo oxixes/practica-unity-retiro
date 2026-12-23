@@ -12,7 +12,7 @@ namespace Retiro
         public float bobAmplitude = 0.05f;
 
         Vector3 basePos;
-        float phase;
+        float phase, clock;
 
         void Start()
         {
@@ -23,7 +23,9 @@ namespace Retiro
 
         void Update()
         {
-            float t = Time.time;
+            if (UIState.ReducedMotion) return;
+            clock += Time.deltaTime;
+            float t = clock;
             Vector3 p = basePos;
             if (drift)
             {

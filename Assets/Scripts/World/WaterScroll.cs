@@ -10,6 +10,7 @@ namespace Retiro
         static readonly int BumpST = Shader.PropertyToID("_BumpMap_ST");
         Material mat;
         Vector4 st;
+        float clock;
 
         void Start()
         {
@@ -19,8 +20,9 @@ namespace Retiro
 
         void Update()
         {
-            if (mat == null) return;
-            Vector2 o = speed * Time.time;
+            if (mat == null || UIState.ReducedMotion) return;
+            clock += Time.deltaTime;
+            Vector2 o = speed * clock;
             mat.SetVector(BumpST, new Vector4(st.x, st.y, o.x % 1f, o.y % 1f));
         }
 

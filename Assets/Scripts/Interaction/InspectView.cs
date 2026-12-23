@@ -52,9 +52,10 @@ namespace Retiro
         {
             Vector3 p0 = transform.position;
             Quaternion r0 = transform.rotation;
-            for (float t = 0; t < duration; t += Time.deltaTime)
+            float length = UIState.ReducedMotion ? 0 : duration;
+            for (float t = 0; t < length; t += Time.deltaTime)
             {
-                float k = Mathf.SmoothStep(0, 1, t / duration);
+                float k = Mathf.SmoothStep(0, 1, t / length);
                 Vector3 p1 = entering ? targetWorld : transform.parent.TransformPoint(restLocalPos);
                 Quaternion r1 = entering ? targetRotWorld : transform.parent.rotation * restLocalRot;
                 transform.SetPositionAndRotation(Vector3.Lerp(p0, p1, k), Quaternion.Slerp(r0, r1, k));

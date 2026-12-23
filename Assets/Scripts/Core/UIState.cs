@@ -12,8 +12,24 @@ namespace Retiro
 
         public static bool BlocksMovement => MenuOpen || Inspecting || Travelling;
 
+        /// <summary>Ambient motion (boats, water, fountains, marker pulses) is paused: key P or the system preference.</summary>
+        public static bool ReducedMotion { get; private set; }
+        public static event System.Action<bool> ReducedMotionChanged;
+
+        public static void SetReducedMotion(bool on)
+        {
+            if (ReducedMotion == on) return;
+            ReducedMotion = on;
+            ReducedMotionChanged?.Invoke(on);
+        }
+
         /// <summary>The project enters Play Mode without domain reload, so static state is reset explicitly.</summary>
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetState() => MenuOpen = Inspecting = Travelling = false;
+        static void ResetState()
+        {
+            MenuOpen = Inspecting = Travelling = false;
+            ReducedMotion = false;
+            ReducedMotionChanged = null;
+        }
     }
 }
