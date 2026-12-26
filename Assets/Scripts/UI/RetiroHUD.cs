@@ -40,6 +40,8 @@ namespace Retiro
         bool toastRunning;
         Coroutine cardFade;
         string lastZone;
+        PointOfInterest lastTarget;
+        float ringPulse;
 
         void Awake()
         {
@@ -76,13 +78,13 @@ namespace Retiro
             rt.anchoredPosition = new Vector2(32, -32);
             rt.sizeDelta = new Vector2(500, 0);
             UIFactory.Stack(zonePanel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "ESTÁS EN", 17, UIFactory.Accent, style: FontStyle.Bold);
+            UIFactory.Label(rt, "Titulo", "ESTÁS EN", 20, UIFactory.Accent, style: FontStyle.Bold);
             zoneText = UIFactory.Label(rt, "Lugar", "", 32, Color.white, style: FontStyle.Bold);
             areaText = UIFactory.Label(rt, "Area", "", 21, UIFactory.Muted);
             var sep = UIFactory.Image(rt, "Separador", null, new Color(1, 1, 1, 0.15f));
             sep.gameObject.AddComponent<LayoutElement>().minHeight = 2;
-            coordText = UIFactory.Label(rt, "Coordenadas", "", 19, UIFactory.Muted);
-            headingText = UIFactory.Label(rt, "Rumbo", "", 19, UIFactory.Muted);
+            coordText = UIFactory.Label(rt, "Coordenadas", "", 20, UIFactory.Muted);
+            headingText = UIFactory.Label(rt, "Rumbo", "", 20, UIFactory.Muted);
         }
 
         void BuildProgressPanel()
@@ -91,11 +93,11 @@ namespace Retiro
             var rt = panel.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1, 1);
             rt.anchoredPosition = new Vector2(-32, -32);
-            rt.sizeDelta = new Vector2(380, 0);
+            rt.sizeDelta = new Vector2(440, 0);
             UIFactory.Stack(panel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "LUGARES VISTOS", 17, UIFactory.Accent, TextAnchor.UpperRight, FontStyle.Bold);
+            UIFactory.Label(rt, "Titulo", "LUGARES VISTOS", 20, UIFactory.Accent, TextAnchor.UpperRight, FontStyle.Bold);
             progressText = UIFactory.Label(rt, "Cuenta", "", 34, Color.white, TextAnchor.UpperRight, FontStyle.Bold);
-            hintText = UIFactory.Label(rt, "Atajos", "[M] mapa  ·  [H] ayuda  ·  [1]-[0] viajar", 18, UIFactory.Muted, TextAnchor.UpperRight);
+            hintText = UIFactory.Label(rt, "Atajos", "[M] mapa,  [H] ayuda,  [1]-[0] viajar", 20, UIFactory.Muted, TextAnchor.UpperRight);
         }
 
         void BuildCrosshair()
@@ -148,14 +150,14 @@ namespace Retiro
             card.anchoredPosition = new Vector2(-40, 0);
             card.sizeDelta = new Vector2(560, 0);
             UIFactory.Stack(panel.gameObject, 30, 8);
-            cardNumber = UIFactory.Label(card, "Numero", "", 18, UIFactory.Accent, style: FontStyle.Bold);
+            cardNumber = UIFactory.Label(card, "Numero", "", 20, UIFactory.Accent, style: FontStyle.Bold);
             cardTitle = UIFactory.Label(card, "Titulo", "", 36, Color.white, style: FontStyle.Bold);
             cardSubtitle = UIFactory.Label(card, "Subtitulo", "", 21, UIFactory.Muted, style: FontStyle.Italic);
             var sep = UIFactory.Image(card, "Separador", null, new Color(1, 1, 1, 0.15f));
             sep.gameObject.AddComponent<LayoutElement>().minHeight = 2;
             cardBody = UIFactory.Label(card, "Texto", "", 22, new Color(0.93f, 0.94f, 0.95f));
             cardBody.lineSpacing = 1.12f;
-            cardFooter = UIFactory.Label(card, "Pie", "", 18, UIFactory.Muted);
+            cardFooter = UIFactory.Label(card, "Pie", "", 20, UIFactory.Muted);
             cardGroup = panel.gameObject.AddComponent<CanvasGroup>();
             cardGroup.alpha = 0;
         }
@@ -184,7 +186,7 @@ namespace Retiro
             var rt = frame.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1, 0);
             rt.anchoredPosition = new Vector2(-32, 32);
-            rt.sizeDelta = new Vector2(minimapSize + 16, minimapSize + 52);
+            rt.sizeDelta = new Vector2(minimapSize + 16, minimapSize + 56);
 
             var view = UIFactory.Rect(rt, "Vista", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(minimapSize, minimapSize));
             view.gameObject.AddComponent<RectMask2D>();
@@ -217,14 +219,14 @@ namespace Retiro
             bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0, 0);
             bar.anchoredPosition = new Vector2(16, 18);
             bar.sizeDelta = new Vector2(barPx, 4);
-            var barText = UIFactory.Label(rt, "Escala texto", "50 m", 17, UIFactory.Muted);
+            var barText = UIFactory.Label(rt, "Escala texto", "50 m", 20, UIFactory.Muted);
             barText.rectTransform.anchorMin = barText.rectTransform.anchorMax = barText.rectTransform.pivot = new Vector2(0, 0);
             barText.rectTransform.anchoredPosition = new Vector2(24 + barPx, 8);
-            barText.rectTransform.sizeDelta = new Vector2(120, 24);
-            var mLabel = UIFactory.Label(rt, "Rotulo", "Plano 1 u = 1 m", 17, UIFactory.Muted, TextAnchor.LowerRight);
+            barText.rectTransform.sizeDelta = new Vector2(120, 28);
+            var mLabel = UIFactory.Label(rt, "Rotulo", "Plano 1 u = 1 m", 20, UIFactory.Muted, TextAnchor.LowerRight);
             mLabel.rectTransform.anchorMin = mLabel.rectTransform.anchorMax = mLabel.rectTransform.pivot = new Vector2(1, 0);
             mLabel.rectTransform.anchoredPosition = new Vector2(-14, 8);
-            mLabel.rectTransform.sizeDelta = new Vector2(200, 24);
+            mLabel.rectTransform.sizeDelta = new Vector2(220, 28);
         }
 
         void AddMinimapIcon(PointOfInterest poi)
@@ -232,10 +234,10 @@ namespace Retiro
             var dot = UIFactory.Image(minimapMap, "POI " + poi.number, UIFactory.Circle, UIFactory.Accent);
             var rt = dot.rectTransform;
             rt.anchorMin = rt.anchorMax = Vector2.zero;
-            rt.sizeDelta = new Vector2(22, 22);
+            rt.sizeDelta = new Vector2(30, 30);
             rt.anchoredPosition = MapToUI(poi.focusPoint, minimapScale);
             dot.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.6f);
-            var label = UIFactory.Label(rt, "Numero", poi.number.ToString(), 14, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var label = UIFactory.Label(rt, "Numero", poi.number.ToString(), 20, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
             Object.Destroy(label.GetComponent<Shadow>());
             UIFactory.Stretch(label.rectTransform);
             minimapIcons[poi] = dot;
@@ -265,9 +267,9 @@ namespace Retiro
             zonePanel.color = nearEdge ? new Color(0.35f, 0.2f, 0.05f, 0.85f) : UIFactory.PanelColor;
             coordText.text = nearEdge
                 ? "<color=#FFBD4D>Límite de la zona visitable</color>"
-                : $"Coordenadas del plano  X {pos.x:0}  ·  Z {pos.z:0} m";
+                : $"Coordenadas del plano  X {pos.x:0},  Z {pos.z:0} m";
             float heading = Zones.Heading(PlayerLocomotion.Instance.Yaw);
-            headingText.text = $"Rumbo  {ZoneTracker.Cardinal(heading)}  {heading:0}°" + (PlayerLocomotion.Instance.IsRunning ? "   ·   corriendo" : "");
+            headingText.text = $"Rumbo  {ZoneTracker.Cardinal(heading)}  {heading:0}°" + (PlayerLocomotion.Instance.IsRunning ? ",  corriendo" : "");
 
             int seen = PointOfInterest.VisitedCount, total = PointOfInterest.All.Count;
             progressText.text = $"{seen} / {total}";
@@ -284,13 +286,19 @@ namespace Retiro
             var target = hidden ? null : it.Current;
             crosshairDot.gameObject.SetActive(!hidden);
             crosshairRing.gameObject.SetActive(target != null);
+            if (target != lastTarget)
+            {
+                lastTarget = target;
+                ringPulse = UIState.ReducedMotion ? 0 : 1;
+            }
             if (target != null)
             {
-                float k = 1 + 0.08f * Mathf.Sin(Time.unscaledTime * 6);
-                crosshairRing.localScale = Vector3.one * k;
+                // one pulse when a place is acquired, then the ring stays still
+                ringPulse = Mathf.MoveTowards(ringPulse, 0, Time.unscaledDeltaTime * 4);
+                crosshairRing.localScale = Vector3.one * (1 + 0.3f * ringPulse * ringPulse);
                 crosshairRing.GetComponent<Image>().color = target.Visited ? UIFactory.VisitedColor : UIFactory.Accent;
                 promptName.text = target.title;
-                promptDist.text = target.Visited ? $"a {it.CurrentDistance:0} m  ·  ya visto" : $"a {it.CurrentDistance:0} m";
+                promptDist.text = target.Visited ? $"a {it.CurrentDistance:0} m, ya visto" : $"a {it.CurrentDistance:0} m";
             }
             promptGroup.alpha = Mathf.MoveTowards(promptGroup.alpha, target != null ? 1 : 0, Time.unscaledDeltaTime * 8);
         }
@@ -307,7 +315,7 @@ namespace Retiro
 
         void OnViewed(PointOfInterest poi, bool first)
         {
-            cardNumber.text = $"LUGAR {poi.number} DE {PointOfInterest.All.Count}" + (first ? "   ·   NUEVO" : "");
+            cardNumber.text = $"LUGAR {poi.number} DE {PointOfInterest.All.Count}" + (first ? "  (NUEVO)" : "");
             cardTitle.text = poi.title;
             cardSubtitle.text = poi.subtitle;
             cardBody.text = poi.description;

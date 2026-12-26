@@ -13,10 +13,11 @@ namespace Retiro
         public static readonly Color Muted = new(0.78f, 0.82f, 0.86f);
 
         static Font font;
-        static Sprite rounded, circle, ring, arrow;
+        static Sprite rounded, roundedFrame, circle, ring, arrow;
 
         public static Font Font => font ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        public static Sprite Rounded => rounded ? rounded : rounded = MakeRounded(64, 14);
+        public static Sprite Rounded => rounded ? rounded : rounded = MakeRounded(64, 14, 0);
+        public static Sprite RoundedFrame => roundedFrame ? roundedFrame : roundedFrame = MakeRounded(64, 14, 3);
         public static Sprite Circle => circle ? circle : circle = MakeCircle(64, 0);
         public static Sprite Ring => ring ? ring : ring = MakeCircle(64, 7);
         public static Sprite Arrow => arrow ? arrow : arrow = MakeArrow(64);
@@ -24,7 +25,8 @@ namespace Retiro
         static Texture2D NewTex(int size) =>
             new(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
 
-        static Sprite MakeRounded(int size, int radius)
+        /// <summary>Rounded rectangle, filled or, with thickness &gt; 0, only its border (focus frame).</summary>
+        static Sprite MakeRounded(int size, int radius, float thickness)
         {
             var tex = NewTex(size);
             var px = new Color32[size * size];
@@ -33,7 +35,14 @@ namespace Retiro
             {
                 float cx = Mathf.Clamp(x + 0.5f, radius, size - radius), cy = Mathf.Clamp(y + 0.5f, radius, size - radius);
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
-                px[y * size + x] = new Color32(255, 255, 255, (byte)(255 * Mathf.Clamp01(radius - d + 0.5f)));
+                float a = Mathf.Clamp01(radius - d + 0.5f);
+                if (thickness > 0)
+                {
+                    float edge = Mathf.Min(Mathf.Min(x + 0.5f, size - x - 0.5f), Mathf.Min(y + 0.5f, size - y - 0.5f));
+                    float inner = d > 0 ? radius - d : edge;
+                    a *= Mathf.Clamp01(thickness - inner + 0.5f);
+                }
+                px[y * size + x] = new Color32(255, 255, 255, (byte)(255 * a));
             }
             tex.SetPixels32(px);
             tex.Apply();
