@@ -6,36 +6,72 @@
     <title>{{{ PRODUCT_NAME }}}</title>
     <style>
       html, body { margin: 0; height: 100%; background: #0d1419; color: #e8eef2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+      button { font: inherit; cursor: pointer; border-radius: 4px; }
+      button:disabled { cursor: not-allowed; opacity: .55; }
+      button:focus-visible, #unity-canvas:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+      #unity-canvas:focus-visible { outline-offset: -3px; }
+      .principal { color: #0d1419; background: #5cd1ff; border: 2px solid #5cd1ff; padding: 4px 12px; }
+      .principal:hover:not(:disabled) { background: #a6e6ff; border-color: #ffffff; }
+      .principal:active:not(:disabled) { transform: translateY(1px); background: #3fb5e3; }
+      .secundario { color: #e8eef2; background: transparent; border: 2px solid #9fb0bb; padding: 4px 12px; }
+      .secundario:hover { border-color: #ffffff; text-decoration: underline; }
+      .secundario:active { transform: translateY(1px); }
+      .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       #juego { position: fixed; inset: 0 0 36px 0; }
-      #unity-canvas { width: 100%; height: 100%; display: block; background: #1b2a33; outline: none; }
-      #carga { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-      #carga h1 { margin: 0; font-size: 28px; font-weight: 700; }
-      #carga p { margin: 0; color: #9fb0bb; font-size: 15px; }
+      #unity-canvas { width: 100%; height: 100%; display: block; background: #1b2a33; }
+      #carga { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; }
+      #titulo { margin: 0; font-size: 28px; font-weight: 700; }
+      #cargando { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #carga p { margin: 0; color: #9fb0bb; font-size: 15px; max-width: 34em; line-height: 1.45; }
       #barra { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: #263741; overflow: hidden; }
       #barra div { height: 100%; width: 0; background: #5cd1ff; transition: width .2s; }
+      #movil { display: none; flex-direction: column; align-items: center; gap: 14px; }
+      #error { display: none; flex-direction: column; align-items: center; gap: 10px; max-width: 34em; }
+      #error p { color: #e8eef2; }
+      #error code { font-size: 12px; color: #9fb0bb; word-break: break-word; }
+      #ventana { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: none; align-items: center; gap: 12px; background: #0d1419; border: 2px solid #ffbd4d; border-radius: 6px; padding: 8px 10px 8px 14px; font-size: 14px; max-width: calc(100% - 40px); box-sizing: border-box; }
       #pie { position: fixed; left: 0; right: 0; bottom: 0; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; box-sizing: border-box; font-size: 13px; color: #9fb0bb; background: #0d1419; }
       #pie span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
-      #pie button { white-space: nowrap; font: inherit; color: #0d1419; background: #5cd1ff; border: 0; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
-      #aviso { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); background: #7a2a1f; padding: 8px 14px; border-radius: 6px; display: none; }
+      #pie button { white-space: nowrap; padding: 3px 12px; }
+      #carga button { min-height: 44px; padding: 8px 16px; }
+      @media (pointer: coarse) {
+        #juego { inset: 0 0 52px 0; }
+        #pie { height: 52px; }
+        #pie button { min-height: 44px; }
+      }
+      @media (prefers-reduced-motion: reduce) { #barra div { transition: none; } }
     </style>
   </head>
   <body>
-    <div id="juego">
-      <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <main id="juego">
+      <canvas id="unity-canvas" tabindex="0" aria-label="Paseo virtual en 3D que se maneja con teclado y ratón"></canvas>
       <div id="carga">
-        <h1>{{{ PRODUCT_NAME }}}</h1>
-        <p>Cargando el paseo…</p>
-        <div id="barra"><div></div></div>
+        <h1 id="titulo">{{{ PRODUCT_NAME }}}</h1>
+        <div id="cargando">
+          <p>Cargando el paseo (unos 15 MB)…</p>
+          <div id="barra" role="progressbar" aria-label="Progreso de la carga" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+        </div>
+        <div id="movil">
+          <p>Este paseo se recorre con teclado y ratón y no tiene controles táctiles. Ábrelo en un ordenador para recorrerlo.</p>
+          <button class="secundario" id="cargar-igual">Cargar el paseo igualmente</button>
+        </div>
+        <div id="error" role="alert">
+          <p>No se ha podido cargar el paseo. Recarga la página y, si sigue fallando, prueba con Chrome, Edge o Firefox actualizados, porque necesita WebGL 2.</p>
+          <button class="principal" id="recargar">Recargar la página</button>
+          <code id="error-detalle"></code>
+        </div>
       </div>
-      <div id="aviso"></div>
-    </div>
-    <div id="pie">
-      <span>{{{ PRODUCT_NAME }}} · Estanque Grande y jardines del norte · WASD, ratón, E ver, M mapa, H ayuda</span>
-      <button id="pantalla">Pantalla completa</button>
-    </div>
+      <div id="ventana" role="status">
+        <span>La ventana es pequeña para la interfaz: amplíala o usa Pantalla completa.</span>
+        <button class="secundario" id="cerrar-ventana">Cerrar aviso</button>
+      </div>
+    </main>
+    <footer id="pie">
+      <span>{{{ PRODUCT_NAME }}}: Estanque Grande y jardines del norte. WASD, ratón, E ver, M mapa, H ayuda</span>
+      <button class="principal" id="pantalla" disabled>Pantalla completa</button>
+    </footer>
     <script>
-      // The browser may refuse pointer lock (e.g. a click right after Esc, or embedded pages).
-      // It is harmless: the visitor can still look around with the arrow keys and click again.
+      // The browser may refuse pointer lock (a click right after Esc, embedded pages); the arrow keys still work.
       function isPointerLockError(err) {
         return /pointer ?lock/i.test(String(err && (err.name + " " + err.message) || err));
       }
@@ -43,37 +79,72 @@
         if (isPointerLockError(e.reason)) { e.preventDefault(); e.stopImmediatePropagation(); }
       }, true);
 
-      var canvas = document.querySelector("#unity-canvas");
-      var config = {
-        dataUrl: "Build/{{{ DATA_FILENAME }}}",
-        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
-        codeUrl: "Build/{{{ CODE_FILENAME }}}",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "{{{ COMPANY_NAME }}}",
-        productName: "{{{ PRODUCT_NAME }}}",
-        productVersion: "{{{ PRODUCT_VERSION }}}",
-        showBanner: function (msg, type) {
-          if (type !== "error") return;
-          var a = document.querySelector("#aviso");
-          a.textContent = msg; a.style.display = "block";
-        },
-        errorHandler: function (err) { return isPointerLockError(err); }
-      };
-      var script = document.createElement("script");
-      script.src = "Build/{{{ LOADER_FILENAME }}}";
-      script.onload = function () {
-        createUnityInstance(canvas, config, function (progress) {
-          document.querySelector("#barra div").style.width = (100 * progress) + "%";
-        }).then(function (instance) {
-          document.querySelector("#carga").style.display = "none";
-          document.querySelector("#pantalla").onclick = function () { instance.SetFullscreen(1); };
-          canvas.focus();
-        }).catch(function (message) {
-          var a = document.querySelector("#aviso");
-          a.textContent = message; a.style.display = "block";
-        });
-      };
-      document.body.appendChild(script);
+      var $ = function (s) { return document.querySelector(s); };
+      var canvas = $("#unity-canvas");
+      var title = $("#titulo");
+
+      function showError(detail) {
+        $("#cargando").style.display = "none";
+        $("#movil").style.display = "none";
+        $("#carga").style.display = "flex";
+        $("#error").style.display = "flex";
+        $("#error-detalle").textContent = String(detail || "");
+        $("#recargar").focus();
+      }
+      $("#recargar").onclick = function () { location.reload(); };
+
+      var windowNoticeClosed = false;
+      function checkWindow() {
+        var small = innerWidth < 1024 || innerHeight < 636;
+        $("#ventana").style.display = small && !windowNoticeClosed && $("#carga").style.display === "none" ? "flex" : "none";
+      }
+      $("#cerrar-ventana").onclick = function () { windowNoticeClosed = true; checkWindow(); canvas.focus(); };
+      addEventListener("resize", checkWindow);
+
+      function load() {
+        $("#movil").style.display = "none";
+        $("#cargando").style.display = "flex";
+        var config = {
+          dataUrl: "Build/{{{ DATA_FILENAME }}}",
+          frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+          codeUrl: "Build/{{{ CODE_FILENAME }}}",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "{{{ COMPANY_NAME }}}",
+          productName: "{{{ PRODUCT_NAME }}}",
+          productVersion: "{{{ PRODUCT_VERSION }}}",
+          showBanner: function (msg, type) { if (type === "error") showError(msg); },
+          errorHandler: function (err) { return isPointerLockError(err); }
+        };
+        var script = document.createElement("script");
+        script.src = "Build/{{{ LOADER_FILENAME }}}";
+        script.onerror = function () { showError("No se pudo descargar " + script.src); };
+        script.onload = function () {
+          createUnityInstance(canvas, config, function (progress) {
+            var pct = Math.round(100 * progress);
+            $("#barra div").style.width = pct + "%";
+            $("#barra").setAttribute("aria-valuenow", pct);
+          }).then(function (instance) {
+            $("#juego").insertBefore(title, canvas);
+            title.className = "oculto";
+            $("#carga").style.display = "none";
+            var button = $("#pantalla");
+            button.disabled = false;
+            button.onclick = function () { instance.SetFullscreen(1); };
+            canvas.focus();
+            checkWindow();
+          }).catch(showError);
+        };
+        document.body.appendChild(script);
+      }
+
+      var touchOnly = !matchMedia("(any-pointer: fine)").matches && (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
+      if (touchOnly) {
+        $("#cargando").style.display = "none";
+        $("#movil").style.display = "flex";
+        $("#cargar-igual").onclick = load;
+      } else {
+        load();
+      }
     </script>
   </body>
 </html>
