@@ -10,9 +10,9 @@
       button:disabled { cursor: not-allowed; opacity: .55; }
       button:focus-visible, #unity-canvas:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
       #unity-canvas:focus-visible { outline-offset: -3px; }
-      .principal { color: #0d1419; background: #5cd1ff; border: 2px solid #5cd1ff; padding: 4px 12px; }
-      .principal:hover:not(:disabled) { background: #a6e6ff; border-color: #ffffff; }
-      .principal:active:not(:disabled) { transform: translateY(1px); background: #3fb5e3; }
+      .principal { color: #0d1419; background: #d5dde2; border: 2px solid #d5dde2; padding: 4px 12px; }
+      .principal:hover:not(:disabled) { background: #ffffff; border-color: #ffffff; text-decoration: underline; }
+      .principal:active:not(:disabled) { transform: translateY(1px); background: #aab6be; }
       .secundario { color: #e8eef2; background: transparent; border: 2px solid #9fb0bb; padding: 4px 12px; }
       .secundario:hover { border-color: #ffffff; text-decoration: underline; }
       .secundario:active { transform: translateY(1px); }
@@ -24,13 +24,13 @@
       #cargando { display: flex; flex-direction: column; align-items: center; gap: 14px; }
       #carga p { margin: 0; color: #9fb0bb; font-size: 15px; max-width: 34em; line-height: 1.45; }
       #barra { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: #263741; overflow: hidden; }
-      #barra div { height: 100%; width: 0; background: #5cd1ff; transition: width .2s; }
+      #barra div { height: 100%; width: 0; background: #d5dde2; transition: width .2s; }
       #movil { display: none; flex-direction: column; align-items: center; gap: 14px; }
       #error { display: none; flex-direction: column; align-items: center; gap: 10px; max-width: 34em; }
       #error p { color: #e8eef2; }
       #error code { font-size: 12px; color: #9fb0bb; word-break: break-word; }
       #ventana { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: none; align-items: center; gap: 12px; background: #0d1419; border: 2px solid #ffbd4d; border-radius: 6px; padding: 8px 10px 8px 14px; font-size: 14px; max-width: calc(100% - 40px); box-sizing: border-box; }
-      #pie { position: fixed; left: 0; right: 0; bottom: 0; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; box-sizing: border-box; font-size: 13px; color: #9fb0bb; background: #0d1419; }
+      #pie { position: fixed; left: 0; right: 0; bottom: 0; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; box-sizing: border-box; font-size: 14px; color: #9fb0bb; background: #0d1419; }
       #pie span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
       #pie button { white-space: nowrap; padding: 3px 12px; }
       #carga button { min-height: 44px; padding: 8px 16px; }
@@ -67,7 +67,7 @@
       </div>
     </main>
     <footer id="pie">
-      <span>{{{ PRODUCT_NAME }}}: Estanque Grande y jardines del norte. WASD, ratón, E ver, M mapa, H ayuda</span>
+      <span>{{{ PRODUCT_NAME }}}</span>
       <button class="principal" id="pantalla" disabled>Pantalla completa</button>
     </footer>
     <script>
