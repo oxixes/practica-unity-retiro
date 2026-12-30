@@ -3,9 +3,8 @@ using UnityEngine;
 namespace Retiro
 {
     /// <summary>
-    /// Answers "where am I": finds the named place of the plan under the visitor
-    /// (plaza, monument, building, pier, path) and the garden area that contains it.
-    /// Zone names come from RetiroLayout.json, so they match the PDF scheme.
+    /// Finds the named place of the plan under the visitor and the garden that contains it.
+    /// Names come from RetiroLayout.json, so they match the PDF scheme.
     /// </summary>
     public class ZoneTracker
     {

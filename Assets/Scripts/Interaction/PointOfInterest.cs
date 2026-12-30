@@ -28,6 +28,7 @@ namespace Retiro
         public Renderer markerRenderer;
         public Material markerMaterial;
         public Material visitedMaterial;
+        public Mesh visitedMesh;            // another shape, so "seen" does not depend on colour alone
 
         public bool Visited { get; private set; }
         public bool Highlighted { get; private set; }
@@ -77,6 +78,7 @@ namespace Retiro
             if (Visited) return;
             Visited = true;
             if (markerRenderer && visitedMaterial) markerRenderer.sharedMaterial = visitedMaterial;
+            if (markerRenderer && visitedMesh) markerRenderer.GetComponent<MeshFilter>().sharedMesh = visitedMesh;
             AnyVisited?.Invoke(this);
         }
 

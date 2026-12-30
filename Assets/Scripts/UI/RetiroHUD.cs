@@ -6,10 +6,8 @@ using UnityEngine.UI;
 namespace Retiro
 {
     /// <summary>
-    /// Heads-up display. It answers the two questions of the visit:
-    ///  - Where am I?  zone and garden area, plan coordinates, compass heading, minimap with the visitor and the places.
-    ///  - What can I do? reticle that reacts to places, action prompt "[E] Ver", information card, progress and messages.
-    /// Everything is built in code when the scene starts.
+    /// Heads-up display: where am I (zone, heading, minimap) and what can I do (reticle, prompt, card, progress).
+    /// Built in code when the scene starts, so the canvas is not in the scene file.
     /// </summary>
     public class RetiroHUD : MonoBehaviour
     {
@@ -18,6 +16,7 @@ namespace Retiro
         [Header("Datos")]
         public TextAsset layoutJson;
         public Texture2D mapTexture;
+        public Font font;
         [Tooltip("World rectangle covered by the map texture: x0, z0, width, depth (metres).")]
         public Rect mapWorld;
 
@@ -31,11 +30,11 @@ namespace Retiro
 
         Transform player;
         Text zoneText, areaText, coordText, headingText, progressText, hintText, promptName, promptDist;
-        Image zonePanel;
+        Image zonePanel, promptKey;
         RectTransform crosshairDot, crosshairRing, prompt, card, toast, minimapMap, minimapArrow;
         Text cardNumber, cardTitle, cardSubtitle, cardBody, cardFooter, toastText;
         CanvasGroup promptGroup, cardGroup, toastGroup;
-        readonly Dictionary<PointOfInterest, Image> minimapIcons = new();
+        readonly Dictionary<PointOfInterest, PlaceDot> minimapIcons = new();
         readonly Queue<string> toasts = new();
         bool toastRunning;
         Coroutine cardFade;
@@ -46,6 +45,7 @@ namespace Retiro
         void Awake()
         {
             Instance = this;
+            UIFactory.Font = font;
             Layout = RetiroLayout.Parse(layoutJson.text);
             Zones = new ZoneTracker(Layout);
             Canvas = UIFactory.Canvas(transform, "HUD", 10);
@@ -68,8 +68,6 @@ namespace Retiro
             foreach (var poi in PointOfInterest.All) AddMinimapIcon(poi);
         }
 
-        // ------------------------------------------------------------------ build
-
         void BuildZonePanel()
         {
             zonePanel = UIFactory.Panel(Canvas.transform, "Zona");
@@ -78,7 +76,7 @@ namespace Retiro
             rt.anchoredPosition = new Vector2(32, -32);
             rt.sizeDelta = new Vector2(500, 0);
             UIFactory.Stack(zonePanel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "ESTÁS EN", 20, UIFactory.Accent, style: FontStyle.Bold);
+            UIFactory.Label(rt, "Titulo", "Estás en", 22, UIFactory.Muted, style: FontStyle.Bold);
             zoneText = UIFactory.Label(rt, "Lugar", "", 32, Color.white, style: FontStyle.Bold);
             areaText = UIFactory.Label(rt, "Area", "", 21, UIFactory.Muted);
             var sep = UIFactory.Image(rt, "Separador", null, new Color(1, 1, 1, 0.15f));
@@ -95,7 +93,7 @@ namespace Retiro
             rt.anchoredPosition = new Vector2(-32, -32);
             rt.sizeDelta = new Vector2(440, 0);
             UIFactory.Stack(panel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "LUGARES VISTOS", 20, UIFactory.Accent, TextAnchor.UpperRight, FontStyle.Bold);
+            UIFactory.Label(rt, "Titulo", "Lugares vistos", 22, UIFactory.Muted, TextAnchor.UpperRight, FontStyle.Bold);
             progressText = UIFactory.Label(rt, "Cuenta", "", 34, Color.white, TextAnchor.UpperRight, FontStyle.Bold);
             hintText = UIFactory.Label(rt, "Atajos", "[M] mapa,  [H] ayuda,  [1]-[0] viajar", 20, UIFactory.Muted, TextAnchor.UpperRight);
         }
@@ -126,10 +124,10 @@ namespace Retiro
             var fit = panel.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            var key = UIFactory.Image(prompt, "Tecla", UIFactory.Rounded, UIFactory.Accent);
-            var kl = key.gameObject.AddComponent<LayoutElement>();
+            promptKey = UIFactory.Image(prompt, "Tecla", UIFactory.Rounded, UIFactory.Accent);
+            var kl = promptKey.gameObject.AddComponent<LayoutElement>();
             kl.minWidth = kl.preferredWidth = 40; kl.minHeight = kl.preferredHeight = 40;
-            var keyText = UIFactory.Label(key.transform, "E", "E", 24, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var keyText = UIFactory.Label(promptKey.transform, "E", "E", 24, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
             UIFactory.Stretch(keyText.rectTransform);
             UIFactory.Label(prompt, "Verbo", "Ver", 26, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold).horizontalOverflow = HorizontalWrapMode.Overflow;
             promptName = UIFactory.Label(prompt, "Lugar", "", 24, Color.white, TextAnchor.MiddleLeft);
@@ -150,7 +148,7 @@ namespace Retiro
             card.anchoredPosition = new Vector2(-40, 0);
             card.sizeDelta = new Vector2(560, 0);
             UIFactory.Stack(panel.gameObject, 30, 8);
-            cardNumber = UIFactory.Label(card, "Numero", "", 20, UIFactory.Accent, style: FontStyle.Bold);
+            cardNumber = UIFactory.Label(card, "Numero", "", 22, UIFactory.Muted, style: FontStyle.Bold);
             cardTitle = UIFactory.Label(card, "Titulo", "", 36, Color.white, style: FontStyle.Bold);
             cardSubtitle = UIFactory.Label(card, "Subtitulo", "", 21, UIFactory.Muted, style: FontStyle.Italic);
             var sep = UIFactory.Image(card, "Separador", null, new Color(1, 1, 1, 0.15f));
@@ -210,10 +208,10 @@ namespace Retiro
             // north of the real park: the plan is turned so the pond is axis-aligned
             float n = Layout.northOffset * Mathf.Deg2Rad;
             var north = UIFactory.Label(view, "Norte", "N", 22, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIFactory.AddShadow(north);
             north.rectTransform.sizeDelta = new Vector2(30, 30);
             north.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(n), Mathf.Cos(n)) * (minimapSize * 0.5f - 18);
 
-            // scale bar
             float barPx = 50 * minimapScale;
             var bar = UIFactory.Image(rt, "Escala", null, Color.white).rectTransform;
             bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0, 0);
@@ -231,23 +229,16 @@ namespace Retiro
 
         void AddMinimapIcon(PointOfInterest poi)
         {
-            var dot = UIFactory.Image(minimapMap, "POI " + poi.number, UIFactory.Circle, UIFactory.Accent);
-            var rt = dot.rectTransform;
+            var dot = new PlaceDot(minimapMap, poi, 30);
+            var rt = dot.Disc.rectTransform;
             rt.anchorMin = rt.anchorMax = Vector2.zero;
-            rt.sizeDelta = new Vector2(30, 30);
             rt.anchoredPosition = MapToUI(poi.focusPoint, minimapScale);
-            dot.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.6f);
-            var label = UIFactory.Label(rt, "Numero", poi.number.ToString(), 20, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            Object.Destroy(label.GetComponent<Shadow>());
-            UIFactory.Stretch(label.rectTransform);
             minimapIcons[poi] = dot;
         }
 
         /// <summary>Position of a world point on a map image of the given scale (UI pixels per metre).</summary>
         public Vector2 MapToUI(Vector3 world, float scale) =>
             new((world.x - mapWorld.x) * scale, (world.z - mapWorld.y) * scale);
-
-        // ------------------------------------------------------------------ update
 
         void Update()
         {
@@ -296,7 +287,7 @@ namespace Retiro
                 // one pulse when a place is acquired, then the ring stays still
                 ringPulse = Mathf.MoveTowards(ringPulse, 0, Time.unscaledDeltaTime * 4);
                 crosshairRing.localScale = Vector3.one * (1 + 0.3f * ringPulse * ringPulse);
-                crosshairRing.GetComponent<Image>().color = target.Visited ? UIFactory.VisitedColor : UIFactory.Accent;
+                crosshairRing.GetComponent<Image>().color = promptKey.color = target.Visited ? UIFactory.VisitedColor : UIFactory.Accent;
                 promptName.text = target.title;
                 promptDist.text = target.Visited ? $"a {it.CurrentDistance:0} m, ya visto" : $"a {it.CurrentDistance:0} m";
             }
@@ -308,14 +299,12 @@ namespace Retiro
             minimapMap.anchoredPosition = -MapToUI(pos, minimapScale);
             minimapArrow.localEulerAngles = new Vector3(0, 0, -PlayerLocomotion.Instance.Yaw);
             foreach (var kv in minimapIcons)
-                if (kv.Key) kv.Value.color = kv.Key.Visited ? UIFactory.VisitedColor : UIFactory.Accent;
+                if (kv.Key) kv.Value.SetVisited(kv.Key.Visited);
         }
-
-        // ------------------------------------------------------------------ events
 
         void OnViewed(PointOfInterest poi, bool first)
         {
-            cardNumber.text = $"LUGAR {poi.number} DE {PointOfInterest.All.Count}" + (first ? "  (NUEVO)" : "");
+            cardNumber.text = $"Lugar {poi.number} de {PointOfInterest.All.Count}" + (first ? ", visto por primera vez" : "");
             cardTitle.text = poi.title;
             cardSubtitle.text = poi.subtitle;
             cardBody.text = poi.description;

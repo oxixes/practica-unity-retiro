@@ -6,10 +6,8 @@ using UnityEngine.InputSystem;
 namespace Retiro
 {
     /// <summary>
-    /// Travel between points of interest: fade to black, move the visitor to the viewpoint of the place,
-    /// fade back in. It complements walking in a 20 ha park without forcing long walks,
-    /// and the fade avoids the vection (motion sickness) of a visible fast movement.
-    /// Shortcut keys 1-9 and 0 go to the first ten destinations; the map (M) lists all of them.
+    /// Jump to the viewpoint of a place behind a fade to black, which avoids the motion sickness of a visible fast move.
+    /// Keys 1-9 and 0 reach the first ten destinations, and the map (M) reaches all of them.
     /// </summary>
     public class FastTravel : MonoBehaviour
     {

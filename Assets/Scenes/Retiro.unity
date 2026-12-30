@@ -11903,6 +11903,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 624193494}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &151543600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42926,6 +42927,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 1414390292}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &584844161
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59678,6 +59680,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 1880299740}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &797499716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84699,6 +84702,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 302657703}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1096159141
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89322,6 +89326,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 2067195059}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1145910704
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92074,6 +92079,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 608603910}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1181765079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103544,6 +103550,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 2136762833}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1333175089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -129497,6 +129504,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 858749330}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1672196937
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -136446,6 +136454,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 851884346}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &1752025380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -145468,6 +145477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Retiro.RetiroHUD
   layoutJson: {fileID: 4900000, guid: c00b8cf12c26b624b8a1878a25f277b8, type: 3}
   mapTexture: {fileID: 2800000, guid: 5d57450e361fe9444b1160a760b5b176, type: 3}
+  font: {fileID: 12800000, guid: 91ac72c22d75acf4e9430cf0657659bc, type: 3}
   mapWorld:
     serializedVersion: 2
     x: -124
@@ -155673,6 +155683,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 319050117}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &2008309557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -156408,6 +156419,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 1475667435}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &2016630761
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162691,6 +162703,7 @@ MonoBehaviour:
   markerRenderer: {fileID: 2146823453}
   markerMaterial: {fileID: 2100000, guid: ace92391016e56c46a4a84d2f63ad16d, type: 2}
   visitedMaterial: {fileID: 2100000, guid: 9e0acd38ac5677f4a93b9b7fda01d950, type: 2}
+  visitedMesh: {fileID: 4300000, guid: 976fc5fbc8c6f66469451e1c1f829322, type: 2}
 --- !u!1001 &2080711569
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -5,8 +5,7 @@ using UnityEngine.InputSystem;
 namespace Retiro
 {
     /// <summary>
-    /// Verb "Ver" (to look at). A ray from the centre of the view finds the point of interest in front of the visitor;
-    /// E or a click executes the verb: highlight, camera framing, chime, information card and "visited" state.
+    /// Verb "Ver" (to look at): a ray from the centre of the view finds the place, and E or a click looks at it.
     /// E, click, Space or Esc close the card.
     /// </summary>
     [RequireComponent(typeof(Camera))]

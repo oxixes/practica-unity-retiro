@@ -5,9 +5,7 @@ using UnityEngine.InputSystem;
 namespace Retiro
 {
     /// <summary>
-    /// Continuous first-person walking with a CharacterController.
-    /// Comfort choices: walking speed close to a real stroll, smooth acceleration, no head bob,
-    /// no camera roll, pitch limited, and keyboard turning as an alternative to the mouse.
+    /// First-person walking. For comfort there is no head bob or camera roll, and acceleration is smooth.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PlayerLocomotion : MonoBehaviour

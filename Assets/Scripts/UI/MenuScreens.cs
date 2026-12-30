@@ -7,14 +7,16 @@ using UnityEngine.UI;
 namespace Retiro
 {
     /// <summary>
-    /// Full-screen panels: start screen, map of the visit (M) with travel to every place, and help (H).
-    /// While one is open the visitor stops and the cursor is free to click.
-    /// A hint is shown when the mouse is not captured (e.g. after Esc in the browser).
+    /// Full-screen panels (start, map with travel, help) and the hint shown while the mouse is not captured.
+    /// While a panel is open the visitor stops and the cursor is free.
     /// </summary>
     [RequireComponent(typeof(RetiroHUD))]
     public class MenuScreens : MonoBehaviour
     {
         enum Screen { None, Start, Map, Help }
+
+        // Light grey, because blue is kept for places still to be seen. The button tint multiplies it by 1.5.
+        static readonly Color NeutralButton = new(0.55f, 0.58f, 0.61f);
 
         RetiroHUD hud;
         Canvas canvas;
@@ -27,7 +29,7 @@ namespace Retiro
         readonly List<Button> placeButtons = new();
         float mapScale;
         Text mapProgress;
-        readonly List<(PointOfInterest poi, Image dot, Text status)> entries = new();
+        readonly List<(PointOfInterest poi, PlaceDot dot, Text status)> entries = new();
 
         void Start()
         {
@@ -51,8 +53,6 @@ namespace Retiro
             foreach (var ps in Object.FindObjectsByType<ParticleSystem>())
                 if (on) ps.Pause(); else ps.Play();
         }
-
-        // ------------------------------------------------------------------ helpers
 
         static Button Button(Transform parent, string name, string text, int size, System.Action onClick, Color? color = null)
         {
@@ -86,8 +86,6 @@ namespace Retiro
             return bg.gameObject;
         }
 
-        // ------------------------------------------------------------------ screens
-
         void BuildCaptureHint()
         {
             var panel = UIFactory.Panel(canvas.transform, "Aviso raton");
@@ -111,25 +109,23 @@ namespace Retiro
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(980, 0);
             UIFactory.Stack(panel.gameObject, 44, 12);
-            UIFactory.Label(rt, "Antetitulo", "MADRID, PASEO VIRTUAL", 20, UIFactory.Accent, TextAnchor.UpperCenter, FontStyle.Bold);
             UIFactory.Label(rt, "Titulo", "Parque del Buen Retiro", 60, Color.white, TextAnchor.UpperCenter, FontStyle.Bold);
-            UIFactory.Label(rt, "Subtitulo", "El Estanque Grande y los jardines del norte, de la calle de Alcalá a la Fuente de la Alcachofa", 24, UIFactory.Muted, TextAnchor.UpperCenter, FontStyle.Italic);
+            UIFactory.Label(rt, "Subtitulo", "Un paseo por Madrid, de la calle de Alcalá a la Fuente de la Alcachofa", 24, UIFactory.Muted, TextAnchor.UpperCenter, FontStyle.Italic);
             UIFactory.Label(rt, "Texto",
                 "Pasea por el parque y descubre sus <b>12 lugares</b> señalados con un rombo azul. " +
                 "Cuando la retícula se ilumine sobre uno de ellos, pulsa <b>E</b> o haz clic para <b>verlo</b>: " +
-                "la cámara lo encuadra y aparece su ficha. El rombo pasa a verde cuando ya lo has visto.",
+                "la cámara lo encuadra y aparece su ficha. Cuando ya lo has visto, el rombo se convierte en una esfera verde.",
                 24, Color.white, TextAnchor.UpperCenter).lineSpacing = 1.15f;
             UIFactory.Label(rt, "Controles",
                 "<b>WASD</b> o flechas para caminar, el <b>ratón</b> o las flechas laterales para mirar y <b>Mayús</b> para correr.\n" +
                 "<b>E</b> o <b>clic</b> para ver, <b>M</b> para el mapa, <b>1-0</b> para ir a un lugar, <b>H</b> para la ayuda y <b>P</b> para pausar el entorno.",
                 21, UIFactory.Muted, TextAnchor.UpperCenter).lineSpacing = 1.3f;
-            var go = Button(rt, "Empezar", "", 0, Begin, UIFactory.Accent);
+            var go = Button(rt, "Empezar", "", 0, Begin, NeutralButton);
             startButton = go;
             go.gameObject.AddComponent<LayoutElement>().minHeight = 70;
-            var label = UIFactory.Label(go.transform, "Texto", "Haz clic o pulsa Intro para empezar", 30, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var label = UIFactory.Label(go.transform, "Texto", "Entrar al parque por la calle de Alcalá", 30, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
             UIFactory.Stretch(label.rectTransform);
-            label.GetComponent<Shadow>().enabled = false;
-            // a click anywhere starts too
+            UIFactory.Label(rt, "Como entrar", "Haz clic o pulsa Intro", 21, UIFactory.Muted, TextAnchor.UpperCenter);
             var anywhere = startScreen.AddComponent<Button>();
             anywhere.navigation = new Navigation { mode = Navigation.Mode.None };
             anywhere.onClick.AddListener(Begin);
@@ -145,26 +141,27 @@ namespace Retiro
             rt.sizeDelta = new Vector2(1040, 0);
             UIFactory.Stack(panel.gameObject, 40, 10);
             UIFactory.Label(rt, "Titulo", "Ayuda", 44, Color.white, style: FontStyle.Bold);
-            Section(rt, "MOVERSE",
+            Section(rt, "Moverse",
                 "<b>W A S D</b> o <b>flechas arriba/abajo</b>: caminar        <b>Mayús</b>: correr\n" +
                 "<b>Ratón</b> (clic para capturarlo) o <b>flechas izquierda/derecha</b>: girar la vista\n" +
                 "<b>M</b>: mapa con todos los lugares, donde un clic en uno te lleva hasta él\n" +
-                "<b>1 2 3 ... 0</b>: viaje directo a los diez primeros lugares del recorrido\n" +
+                "<b>1</b> a <b>9</b> y <b>0</b>: viaje directo a los diez primeros lugares del recorrido\n" +
                 "<b>P</b>: pausar o reanudar las animaciones del entorno (barcas, agua, fuentes)");
-            Section(rt, "VER",
+            Section(rt, "Ver",
                 "Mira hacia un lugar señalado con un rombo. Cuando la retícula muestre un aro y aparezca\n" +
                 "<b>[E] Ver</b>, pulsa <b>E</b> o haz <b>clic</b>. <b>E</b>, clic o <b>Esc</b> cierran la ficha.");
-            Section(rt, "LA INTERFAZ",
+            Section(rt, "La interfaz",
                 "<b>Arriba a la izquierda</b>: dónde estás (lugar, jardín, coordenadas del plano en metros y rumbo).\n" +
                 "<b>Arriba a la derecha</b>: lugares vistos.   <b>Abajo a la derecha</b>: minimapa con norte y escala.\n" +
-                "<b>Centro</b>: retícula y acción disponible.   El rombo <color=#5CD1FF>azul</color> marca lo que falta por ver y el <color=#80EB73>verde</color>, lo ya visto.");
+                "<b>Centro</b>: retícula y acción disponible.   El <color=#5CD1FF>rombo azul</color> marca lo que falta por ver y la <color=#80EB73>esfera verde</color>, lo ya visto.\n" +
+                "<b>En los mapas</b>: disco azul si falta por ver y aro verde si ya lo has visto.");
             UIFactory.Label(rt, "Cerrar", "[H] o [Esc] para volver al paseo", 20, UIFactory.Muted, TextAnchor.UpperRight);
         }
 
         static void Section(Transform parent, string title, string body)
         {
-            UIFactory.Label(parent, title, title, 20, UIFactory.Accent, style: FontStyle.Bold);
-            UIFactory.Label(parent, title + " texto", body, 23, Color.white).lineSpacing = 1.25f;
+            UIFactory.Label(parent, title, title, 26, Color.white, style: FontStyle.Bold);
+            UIFactory.Label(parent, title + " texto", body, 23, UIFactory.Muted).lineSpacing = 1.25f;
         }
 
         void BuildMap()
@@ -180,7 +177,7 @@ namespace Retiro
             var frame = UIFactory.Panel(root, "Marco");
             var frt = frame.rectTransform;
             frt.anchorMin = frt.anchorMax = frt.pivot = new Vector2(0.5f, 0.5f);
-            const float listWidth = 620, gap = 30;
+            const float listWidth = 680, gap = 30;
             float total = w + 16 + gap + listWidth;
             mapContentSize = new Vector2(total, h + 52);
             mapContent.sizeDelta = mapContentSize;
@@ -200,10 +197,12 @@ namespace Retiro
             {
                 var c = new Vector3((r.x0 + r.x1) / 2, 0, (r.z0 + r.z1) / 2);
                 if (r.name.StartsWith("Orillas")) continue;
-                MapTag(r.name, TwoLines(r.name.ToUpper()), c);
+                foreach (var poi in PointOfInterest.All)
+                    if (Mathf.Abs(poi.focusPoint.x - c.x) < 35 && Mathf.Abs(poi.focusPoint.z - c.z) < 25) c.z = poi.focusPoint.z + 34;
+                MapTag(r.name, TwoLines(r.name), c);
             }
             var pond = hud.Layout.pond;
-            MapTag("Estanque", pond.name.ToUpper(), new Vector3((pond.x0 + pond.x1) / 2, 0, (pond.z0 + pond.z1) / 2 + 30));
+            MapTag("Estanque", pond.name, new Vector3((pond.x0 + pond.x1) / 2, 0, (pond.z0 + pond.z1) / 2 + 30));
 
             mapArrow = UIFactory.Image(mapImage, "Visitante", UIFactory.Arrow, new Color(1f, 0.35f, 0.25f)).rectTransform;
             mapArrow.anchorMin = mapArrow.anchorMax = Vector2.zero;
@@ -212,6 +211,7 @@ namespace Retiro
 
             float n = hud.Layout.northOffset * Mathf.Deg2Rad;
             var north = UIFactory.Label(frt, "Norte", "N", 30, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            UIFactory.AddShadow(north);
             north.rectTransform.sizeDelta = new Vector2(40, 40);
             north.rectTransform.anchorMin = north.rectTransform.anchorMax = new Vector2(1, 1);
             north.rectTransform.anchoredPosition = new Vector2(-40, -40);
@@ -230,7 +230,6 @@ namespace Retiro
             bl.rectTransform.anchoredPosition = new Vector2(28 + 100 * mapScale, 8);
             bl.rectTransform.sizeDelta = new Vector2(300, 30);
 
-            // list of places
             var list = UIFactory.Panel(root, "Lugares");
             var lrt = list.rectTransform;
             lrt.anchorMin = lrt.anchorMax = lrt.pivot = new Vector2(0.5f, 0.5f);
@@ -238,7 +237,7 @@ namespace Retiro
             lrt.sizeDelta = new Vector2(listWidth, 0);
             UIFactory.Stack(list.gameObject, 26, 6);
             UIFactory.Label(lrt, "Titulo", "Plano del paseo", 38, Color.white, style: FontStyle.Bold);
-            mapProgress = UIFactory.Label(lrt, "Progreso", "", 22, UIFactory.Accent, style: FontStyle.Bold);
+            mapProgress = UIFactory.Label(lrt, "Progreso", "", 24, Color.white, style: FontStyle.Bold);
             UIFactory.Label(lrt, "Indicacion", "Haz clic en un lugar, o elígelo con las flechas e Intro, para viajar hasta él.", 22, UIFactory.Muted);
 
             var places = new List<PointOfInterest>(PointOfInterest.All);
@@ -257,20 +256,14 @@ namespace Retiro
                 UIFactory.Stretch(status.rectTransform);
                 status.rectTransform.offsetMax = new Vector2(-16, 0);
 
-                var dotBtn = Button(mapImage, "POI " + poi.number, "", 0, () => TravelTo(target), UIFactory.Accent);
+                var dot = new PlaceDot(mapImage, poi, 34);
+                SetOnMap(dot.Disc.rectTransform, poi.focusPoint, new Vector2(34, 34));
+                dot.Disc.raycastTarget = true;
+                var dotBtn = dot.Disc.gameObject.AddComponent<Button>();
+                dotBtn.transition = Selectable.Transition.None;    // a tint would alter the state colour
                 dotBtn.navigation = new Navigation { mode = Navigation.Mode.None };
-                var dot = dotBtn.GetComponent<Image>();
-                dot.sprite = UIFactory.Circle;
-                dot.type = UnityEngine.UI.Image.Type.Simple;
-                var frameImg = dotBtn.transform.Find("Foco").GetComponent<Image>();
-                frameImg.sprite = UIFactory.Ring;
-                frameImg.type = UnityEngine.UI.Image.Type.Simple;
-                SetOnMap(dot.rectTransform, poi.focusPoint, new Vector2(34, 34));
-                dot.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
-                var num = UIFactory.Label(dot.transform, "Numero", poi.number.ToString(), 20, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
-                num.GetComponent<Shadow>().enabled = false;
-                frameImg.transform.SetAsLastSibling();
-                UIFactory.Stretch(num.rectTransform);
+                dotBtn.onClick.AddListener(() => TravelTo(target));
+                ButtonFeedback.Attach(dotBtn, UIFactory.Ring);
                 entries.Add((poi, dot, status));
             }
             UIFactory.Label(lrt, "Cerrar", "[M] o [Esc] para volver al paseo", 22, UIFactory.Muted, TextAnchor.UpperRight);
@@ -288,7 +281,6 @@ namespace Retiro
             fit.horizontalFit = fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             var t = UIFactory.Label(plate.transform, "Texto", text, 22, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            Object.Destroy(t.GetComponent<Shadow>());
             SetOnMap(plate.rectTransform, world, Vector2.zero);
         }
 
@@ -308,8 +300,6 @@ namespace Retiro
             rt.sizeDelta = size;
             rt.anchoredPosition = hud.MapToUI(world, mapScale);
         }
-
-        // ------------------------------------------------------------------ logic
 
         void Update()
         {
@@ -397,7 +387,7 @@ namespace Retiro
             if (open != Screen.Start) return;
             Close();
             Capture();
-            hud.ShowToast("Bienvenido al <b>Parque del Buen Retiro</b>. Busca los rombos azules");
+            hud.ShowToast("Te damos la bienvenida al <b>Parque del Buen Retiro</b>. Busca los rombos azules");
         }
 
         static void Capture()
@@ -421,10 +411,10 @@ namespace Retiro
             mapArrow.localEulerAngles = new Vector3(0, 0, -player.Yaw);
             mapArrow.SetAsLastSibling();
             int seen = PointOfInterest.VisitedCount;
-            mapProgress.text = $"LUGARES VISTOS  {seen} / {PointOfInterest.All.Count}";
+            mapProgress.text = $"Lugares vistos: {seen} de {PointOfInterest.All.Count}";
             foreach (var (poi, dot, status) in entries)
             {
-                dot.color = poi.Visited ? UIFactory.VisitedColor : UIFactory.Accent;
+                dot.SetVisited(poi.Visited);
                 status.text = poi.Visited ? "<color=#80EB73>visto</color>" : "por ver";
             }
         }

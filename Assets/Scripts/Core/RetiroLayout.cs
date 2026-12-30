@@ -4,9 +4,8 @@ using UnityEngine;
 namespace Retiro
 {
     /// <summary>
-    /// Plan of the visitable area, read from Assets/Layout/RetiroLayout.json.
-    /// The HUD uses it to name the zone the visitor is in.
-    /// Coordinates are metres on the XZ plane (1 Unity unit = 1 m).
+    /// Plan of the visitable area, read from Assets/Layout/RetiroLayout.json to name the visitor's zone.
+    /// Coordinates are metres on the XZ plane.
     /// </summary>
     [Serializable]
     public class RetiroLayout

@@ -12,10 +12,10 @@ namespace Retiro
         public static readonly Color Warning = new(1f, 0.74f, 0.3f);
         public static readonly Color Muted = new(0.78f, 0.82f, 0.86f);
 
-        static Font font;
         static Sprite rounded, roundedFrame, circle, ring, arrow;
 
-        public static Font Font => font ? font : font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        /// <summary>Set by RetiroHUD before any label is built.</summary>
+        public static Font Font { get; set; }
         public static Sprite Rounded => rounded ? rounded : rounded = MakeRounded(64, 14, 0);
         public static Sprite RoundedFrame => roundedFrame ? roundedFrame : roundedFrame = MakeRounded(64, 14, 3);
         public static Sprite Circle => circle ? circle : circle = MakeCircle(64, 0);
@@ -144,10 +144,15 @@ namespace Retiro
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            var sh = go.AddComponent<Shadow>();
-            sh.effectColor = new Color(0, 0, 0, 0.55f);
-            sh.effectDistance = new Vector2(1.5f, -1.5f);
             return t;
+        }
+
+        /// <summary>Only for text drawn straight over the map image: panels already give enough contrast.</summary>
+        public static void AddShadow(Text t)
+        {
+            var sh = t.gameObject.AddComponent<Shadow>();
+            sh.effectColor = new Color(0, 0, 0, 0.7f);
+            sh.effectDistance = new Vector2(1.5f, -1.5f);
         }
 
         /// <summary>Vertical stack that grows with its content.</summary>
