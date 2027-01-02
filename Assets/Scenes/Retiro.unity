@@ -11896,8 +11896,8 @@ MonoBehaviour:
   id: alcachofa
   number: 7
   title: Fuente de la Alcachofa
-  subtitle: "R\xE9plica del dise\xF1o de Ventura Rodr\xEDguez (s. XVIII)"
-  description: "Copia de la fuente que Ventura Rodr\xEDguez proyect\xF3 a finales del siglo XVIII para la glorieta de Atocha. Un trit\xF3n y una nereida sostienen el escudo de Madrid bajo la alcachofa que da nombre al conjunto."
+  subtitle: "R\xE9plica del dise\xF1o de Ventura Rodr\xEDguez, del siglo XVIII"
+  description: "Es una copia de la fuente que Ventura Rodr\xEDguez proyect\xF3 a finales del siglo XVIII para la glorieta de Atocha. Un trit\xF3n y una nereida sostienen el escudo de Madrid, y en lo alto est\xE1 la alcachofa que le da nombre."
   focusPoint: {x: -82, y: 3.2400002, z: -179}
   viewDistance: 9.900001
   markerRenderer: {fileID: 624193494}
@@ -42920,8 +42920,8 @@ MonoBehaviour:
   id: alfonso
   number: 10
   title: Monumento a Alfonso XII
-  subtitle: "1902-1922, Jos\xE9 Grases Riera y Mariano Benlliure"
-  description: "El monumento m\xE1s grande del parque. Una columnata semicircular abraza el pedestal sobre el que se alza la estatua ecuestre en bronce del rey, obra de Mariano Benlliure. Sus escalinatas bajan hasta el agua y sirven de grada para mirar el estanque."
+  subtitle: "De 1902 a 1922, Jos\xE9 Grases Riera y Mariano Benlliure"
+  description: "Es el monumento m\xE1s grande del parque. Tiene una columnata semicircular y en el centro un pedestal con la estatua ecuestre en bronce del rey, que es obra de Mariano Benlliure. Las escalinatas bajan hasta el agua y sirven para sentarse a mirar el estanque."
   focusPoint: {x: 84, y: 11.88, z: 4}
   viewDistance: 36.3
   markerRenderer: {fileID: 1414390292}
@@ -59673,8 +59673,8 @@ MonoBehaviour:
   id: galapagos
   number: 5
   title: "Fuente de los Gal\xE1pagos"
-  subtitle: 1832. Conmemora el nacimiento de Isabel II
-  description: "Fuente erigida en 1832 para celebrar el nacimiento de la futura Isabel II. Estuvo en la Red de San Luis y se traslad\xF3 al Retiro a finales del siglo XIX. Debe su nombre a las tortugas y ranas que escupen agua en su pil\xF3n."
+  subtitle: 1832, en honor al nacimiento de Isabel II
+  description: "La fuente se levant\xF3 en 1832 para celebrar el nacimiento de la futura Isabel II. Estuvo en la Red de San Luis hasta que se traslad\xF3 al Retiro a finales del siglo XIX, y debe su nombre a las tortugas que echan agua en el pil\xF3n junto a unas ranas."
   focusPoint: {x: -84, y: 2.88, z: 196}
   viewDistance: 9
   markerRenderer: {fileID: 1880299740}
@@ -84696,7 +84696,7 @@ MonoBehaviour:
   number: 8
   title: "Monumento a Santiago Ram\xF3n y Cajal"
   subtitle: 1926, Victorio Macho
-  description: Homenaje al premio Nobel de Medicina de 1906, padre de la neurociencia moderna. El escultor Victorio Macho lo representa sentado y semidesnudo, sobre una gran fuente de piedra.
+  description: "Est\xE1 dedicado a Santiago Ram\xF3n y Cajal, que recibi\xF3 el premio Nobel de Medicina en 1906 por sus estudios sobre el sistema nervioso. El escultor Victorio Macho lo represent\xF3 sentado y semidesnudo sobre una gran fuente de piedra."
   focusPoint: {x: 203, y: 3.2400002, z: -132}
   viewDistance: 9.900001
   markerRenderer: {fileID: 302657703}
@@ -89320,7 +89320,7 @@ MonoBehaviour:
   number: 11
   title: "Monumento al General Mart\xEDnez Campos"
   subtitle: 1907, Mariano Benlliure
-  description: "Estatua ecuestre en bronce del general Arsenio Mart\xEDnez Campos, obra de Mariano Benlliure, considerada una de las mejores esculturas ecuestres de Madrid. Preside la plaza en el cruce de los paseos de Per\xFA y Chile."
+  description: "Estatua ecuestre en bronce del general Arsenio Mart\xEDnez Campos, que hizo Mariano Benlliure y que se considera una de las mejores de Madrid. Est\xE1 en el centro de la plaza donde se cruzan los paseos de Per\xFA y de Chile."
   focusPoint: {x: 252, y: 4.6800003, z: 12}
   viewDistance: 14.3
   markerRenderer: {fileID: 2067195059}
@@ -92073,7 +92073,7 @@ MonoBehaviour:
   number: 9
   title: Monumento a la Sardana
   subtitle: Plaza de la Sardana
-  description: "Grupo escult\xF3rico que representa un corro de bailarines de sardana, la danza tradicional catalana, con las manos unidas y en alto. Ocupa el centro de una peque\xF1a plaza circular rodeada de bancos."
+  description: "Este grupo escult\xF3rico representa un corro de bailarines de sardana, la danza tradicional catalana, que tienen las manos unidas y en alto. Est\xE1 en el centro de una plaza circular peque\xF1a y rodeada de bancos."
   focusPoint: {x: 168, y: 2.88, z: -49}
   viewDistance: 9
   markerRenderer: {fileID: 608603910}
@@ -103544,7 +103544,7 @@ MonoBehaviour:
   number: 1
   title: Puerta de Hernani
   subtitle: "Acceso desde la calle de Alcal\xE1"
-  description: "Una de las puertas de la verja de la calle de Alcal\xE1. Desde aqu\xED el Paseo de Hernani baja hasta la Plaza de Nicaragua y el Estanque Grande. Es el punto de partida del recorrido propuesto."
+  description: "Es una de las puertas de la verja de la calle de Alcal\xE1 y el punto de partida del recorrido que proponemos. Desde aqu\xED el Paseo de Hernani baja hasta la Plaza de Nicaragua, que queda junto al Estanque Grande."
   focusPoint: {x: -90, y: 2.52, z: 392}
   viewDistance: 9
   markerRenderer: {fileID: 2136762833}
@@ -129498,7 +129498,7 @@ MonoBehaviour:
   number: 12
   title: "Monumento a los Hermanos \xC1lvarez Quintero"
   subtitle: "Comedi\xF3grafos sevillanos"
-  description: "Dedicado a Seraf\xEDn y Joaqu\xEDn \xC1lvarez Quintero, autores de comedias costumbristas de enorme \xE9xito en el primer tercio del siglo XX. Sus bustos presiden un banco de piedra semicircular."
+  description: "Est\xE1 dedicado a Seraf\xEDn y Joaqu\xEDn \xC1lvarez Quintero, dos hermanos que escribieron comedias costumbristas de mucho \xE9xito en el primer tercio del siglo XX. Sus bustos presiden un banco de piedra semicircular."
   focusPoint: {x: 185, y: 2.88, z: 222}
   viewDistance: 9
   markerRenderer: {fileID: 858749330}
@@ -136447,8 +136447,8 @@ MonoBehaviour:
   id: casavacas
   number: 3
   title: Casa de Vacas
-  subtitle: "Centro Cultural, antigua vaquer\xEDa del parque"
-  description: "Edificio que naci\xF3 como vaquer\xEDa en el siglo XIX, donde se vend\xEDa leche fresca a los paseantes. Hoy es un centro cultural municipal con salas de exposiciones. Sus puertas se abren al acercarse: entra y rec\xF3rrelo."
+  subtitle: "Centro cultural y antigua vaquer\xEDa del parque"
+  description: "Este edificio naci\xF3 en el siglo XIX como vaquer\xEDa, donde se vend\xEDa leche fresca a los paseantes, y ahora es un centro cultural municipal con salas de exposiciones. Las puertas se abren cuando te acercas, as\xED que puedes entrar y recorrerlo."
   focusPoint: {x: 42, y: 4.32, z: 228}
   viewDistance: 13.200001
   markerRenderer: {fileID: 851884346}
@@ -155677,7 +155677,7 @@ MonoBehaviour:
   number: 4
   title: Embarcadero
   subtitle: Alquiler de barcas de remo
-  description: "Desde este pabell\xF3n de la orilla norte se alquilan las barcas de remo que navegan por el Estanque Grande, una de las actividades m\xE1s populares del Retiro. Los pantalanes de madera se adentran en el agua."
+  description: "En este pabell\xF3n de la orilla norte se alquilan las barcas de remo con las que se navega por el Estanque Grande, que es una de las actividades m\xE1s populares del Retiro. Los pantalanes de madera se adentran en el agua para poder subir a ellas."
   focusPoint: {x: -16, y: 3.2400002, z: 156}
   viewDistance: 9.900001
   markerRenderer: {fileID: 319050117}
@@ -156413,7 +156413,7 @@ MonoBehaviour:
   number: 2
   title: "Templete de M\xFAsica"
   subtitle: Plaza del Maestro Villa
-  description: "Quiosco de m\xFAsica de planta octogonal donde la Banda Sinf\xF3nica Municipal de Madrid ofrece conciertos al aire libre en verano. La plaza lleva el nombre de Ricardo Villa, que dirigi\xF3 la banda."
+  description: "Quiosco de m\xFAsica de planta octogonal en el que la Banda Sinf\xF3nica Municipal de Madrid toca al aire libre en verano. La plaza lleva el nombre de Ricardo Villa, que fue director de la banda."
   focusPoint: {x: -22, y: 4.6800003, z: 274}
   viewDistance: 14.3
   markerRenderer: {fileID: 1475667435}
@@ -162697,7 +162697,7 @@ MonoBehaviour:
   number: 6
   title: Estanque Grande
   subtitle: Siglo XVII, jardines del Buen Retiro de Felipe IV
-  description: "L\xE1mina de agua de unos 277 x 140 m construida para el palacio del Buen Retiro. En el siglo XVII acogi\xF3 naumaquias y fiestas sobre el agua, y hoy es el coraz\xF3n del parque y se recorre en barca desde el embarcadero."
+  description: "Este estanque de unos 277 x 140 m se construy\xF3 para el palacio del Buen Retiro. En el siglo XVII se usaba para naumaquias y fiestas sobre el agua, mientras que hoy se recorre en barca desde el embarcadero."
   focusPoint: {x: -5, y: 0, z: 0}
   viewDistance: 60
   markerRenderer: {fileID: 2146823453}
