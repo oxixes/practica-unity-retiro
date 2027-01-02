@@ -92,8 +92,8 @@ namespace Retiro
             var rt = panel.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0);
             rt.anchoredPosition = new Vector2(0, 40);
-            rt.sizeDelta = new Vector2(620, 54);
-            var t = UIFactory.Label(rt, "Texto", "Haz clic en la escena para mirar con el ratón.   [H] ayuda", 22, Color.white, TextAnchor.MiddleCenter);
+            rt.sizeDelta = new Vector2(860, 54);
+            var t = UIFactory.Label(rt, "Texto", "Haz clic en la escena para mirar con el ratón o pulsa [H] para ver la ayuda", 22, Color.white, TextAnchor.MiddleCenter);
             UIFactory.Stretch(t.rectTransform);
             captureHint = panel.gameObject.AddComponent<CanvasGroup>();
             captureHint.alpha = 0;
@@ -112,18 +112,18 @@ namespace Retiro
             UIFactory.Label(rt, "Titulo", "Parque del Buen Retiro", 60, Color.white, TextAnchor.UpperCenter, FontStyle.Bold);
             UIFactory.Label(rt, "Subtitulo", "Un paseo por Madrid, de la calle de Alcalá a la Fuente de la Alcachofa", 24, UIFactory.Muted, TextAnchor.UpperCenter, FontStyle.Italic);
             UIFactory.Label(rt, "Texto",
-                "Pasea por el parque y descubre sus <b>12 lugares</b> señalados con un rombo azul. " +
-                "Cuando la retícula se ilumine sobre uno de ellos, pulsa <b>E</b> o haz clic para <b>verlo</b>: " +
-                "la cámara lo encuadra y aparece su ficha. Cuando ya lo has visto, el rombo se convierte en una esfera verde.",
+                "Pasea por el parque y descubre sus 12 lugares, que están señalados con un rombo azul. " +
+                "Cuando la retícula se ilumine sobre uno de ellos, pulsa E o haz clic para verlo de cerca y leer su ficha. " +
+                "A partir de ese momento el rombo se convierte en una esfera verde, para que sepas que ya lo has visto.",
                 24, Color.white, TextAnchor.UpperCenter).lineSpacing = 1.15f;
             UIFactory.Label(rt, "Controles",
-                "<b>WASD</b> o flechas para caminar, el <b>ratón</b> o las flechas laterales para mirar y <b>Mayús</b> para correr.\n" +
-                "<b>E</b> o <b>clic</b> para ver, <b>M</b> para el mapa, <b>1-0</b> para ir a un lugar, <b>H</b> para la ayuda y <b>P</b> para pausar el entorno.",
+                "Camina con WASD o las flechas, mira con el ratón o las flechas laterales y corre con Mayús.\n" +
+                "Pulsa M para abrir el mapa, H para la ayuda, P para pausar el entorno o un número para viajar.",
                 21, UIFactory.Muted, TextAnchor.UpperCenter).lineSpacing = 1.3f;
             var go = Button(rt, "Empezar", "", 0, Begin, NeutralButton);
             startButton = go;
             go.gameObject.AddComponent<LayoutElement>().minHeight = 70;
-            var label = UIFactory.Label(go.transform, "Texto", "Entrar al parque por la calle de Alcalá", 30, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var label = UIFactory.Label(go.transform, "Texto", "Entrar al parque por la calle de Alcalá", 30, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter);
             UIFactory.Stretch(label.rectTransform);
             UIFactory.Label(rt, "Como entrar", "Haz clic o pulsa Intro", 21, UIFactory.Muted, TextAnchor.UpperCenter);
             var anywhere = startScreen.AddComponent<Button>();
@@ -142,19 +142,19 @@ namespace Retiro
             UIFactory.Stack(panel.gameObject, 40, 10);
             UIFactory.Label(rt, "Titulo", "Ayuda", 44, Color.white, style: FontStyle.Bold);
             Section(rt, "Moverse",
-                "<b>W A S D</b> o <b>flechas arriba/abajo</b>: caminar        <b>Mayús</b>: correr\n" +
-                "<b>Ratón</b> (clic para capturarlo) o <b>flechas izquierda/derecha</b>: girar la vista\n" +
-                "<b>M</b>: mapa con todos los lugares, donde un clic en uno te lleva hasta él\n" +
-                "<b>1</b> a <b>9</b> y <b>0</b>: viaje directo a los diez primeros lugares del recorrido\n" +
-                "<b>P</b>: pausar o reanudar las animaciones del entorno (barcas, agua, fuentes)");
+                "Camina con W A S D o con las flechas arriba y abajo, y mantén Mayús para correr.\n" +
+                "Gira la vista con el ratón, que se captura al hacer clic, o con las flechas izquierda y derecha.\n" +
+                "La tecla M abre el mapa, donde puedes hacer clic en cualquier lugar para viajar hasta él.\n" +
+                "Las teclas del 1 al 9 y el 0 te llevan a los diez primeros lugares del recorrido.\n" +
+                "La tecla P pausa o reanuda las animaciones del entorno, como las barcas, el agua y las fuentes.");
             Section(rt, "Ver",
-                "Mira hacia un lugar señalado con un rombo. Cuando la retícula muestre un aro y aparezca\n" +
-                "<b>[E] Ver</b>, pulsa <b>E</b> o haz <b>clic</b>. <b>E</b>, clic o <b>Esc</b> cierran la ficha.");
+                "Mira hacia un lugar señalado con un rombo y, cuando la retícula muestre un aro y aparezca [E] Ver, " +
+                "pulsa E o haz clic. Para cerrar la ficha puedes hacer lo mismo o pulsar Esc.");
             Section(rt, "La interfaz",
-                "<b>Arriba a la izquierda</b>: dónde estás (lugar, jardín, coordenadas del plano en metros y rumbo).\n" +
-                "<b>Arriba a la derecha</b>: lugares vistos.   <b>Abajo a la derecha</b>: minimapa con norte y escala.\n" +
-                "<b>Centro</b>: retícula y acción disponible.   El <color=#5CD1FF>rombo azul</color> marca lo que falta por ver y la <color=#80EB73>esfera verde</color>, lo ya visto.\n" +
-                "<b>En los mapas</b>: disco azul si falta por ver y aro verde si ya lo has visto.");
+                "Arriba a la izquierda aparece dónde estás, con el lugar, el jardín, las coordenadas en metros y el rumbo.\n" +
+                "Arriba a la derecha se cuentan los lugares que has visto y abajo a la derecha está el minimapa.\n" +
+                "El <color=#5CD1FF>rombo azul</color> marca lo que falta por ver y la <color=#80EB73>esfera verde</color> marca lo que ya has visto, " +
+                "que en los mapas son un disco azul y un disco oscuro con aro verde.");
             UIFactory.Label(rt, "Cerrar", "[H] o [Esc] para volver al paseo", 20, UIFactory.Muted, TextAnchor.UpperRight);
         }
 
@@ -210,7 +210,7 @@ namespace Retiro
             mapArrow.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
 
             float n = hud.Layout.northOffset * Mathf.Deg2Rad;
-            var north = UIFactory.Label(frt, "Norte", "N", 30, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var north = UIFactory.Label(frt, "Norte", "N", 30, Color.white, TextAnchor.MiddleCenter);
             UIFactory.AddShadow(north);
             north.rectTransform.sizeDelta = new Vector2(40, 40);
             north.rectTransform.anchorMin = north.rectTransform.anchorMax = new Vector2(1, 1);
@@ -225,7 +225,7 @@ namespace Retiro
             bar.anchorMin = bar.anchorMax = bar.pivot = Vector2.zero;
             bar.anchoredPosition = new Vector2(16, 20);
             bar.sizeDelta = new Vector2(100 * mapScale, 5);
-            var bl = UIFactory.Label(frt, "Escala texto", "100 m   (1 u = 1 m)", 22, Color.white);
+            var bl = UIFactory.Label(frt, "Escala texto", "100 m (1 u = 1 m)", 22, Color.white);
             bl.rectTransform.anchorMin = bl.rectTransform.anchorMax = bl.rectTransform.pivot = Vector2.zero;
             bl.rectTransform.anchoredPosition = new Vector2(28 + 100 * mapScale, 8);
             bl.rectTransform.sizeDelta = new Vector2(300, 30);
@@ -237,8 +237,8 @@ namespace Retiro
             lrt.sizeDelta = new Vector2(listWidth, 0);
             UIFactory.Stack(list.gameObject, 26, 6);
             UIFactory.Label(lrt, "Titulo", "Plano del paseo", 38, Color.white, style: FontStyle.Bold);
-            mapProgress = UIFactory.Label(lrt, "Progreso", "", 24, Color.white, style: FontStyle.Bold);
-            UIFactory.Label(lrt, "Indicacion", "Haz clic en un lugar, o elígelo con las flechas e Intro, para viajar hasta él.", 22, UIFactory.Muted);
+            mapProgress = UIFactory.Label(lrt, "Progreso", "", 24, Color.white);
+            UIFactory.Label(lrt, "Indicacion", "Haz clic en un lugar para viajar hasta él, o elígelo con las flechas y pulsa Intro.", 22, UIFactory.Muted);
 
             var places = new List<PointOfInterest>(PointOfInterest.All);
             places.Sort((a, b) => a.number.CompareTo(b.number));
@@ -248,7 +248,7 @@ namespace Retiro
                 var b = Button(lrt, "Lugar " + poi.number, "", 0, () => TravelTo(target));
                 b.gameObject.AddComponent<LayoutElement>().minHeight = 52;
                 placeButtons.Add(b);
-                var name = UIFactory.Label(b.transform, "Nombre", $"<b>{poi.number}.</b>  {poi.title}", 22, Color.white, TextAnchor.MiddleLeft);
+                var name = UIFactory.Label(b.transform, "Nombre", $"{poi.number}.  {poi.title}", 22, Color.white, TextAnchor.MiddleLeft);
                 UIFactory.Stretch(name.rectTransform);
                 name.rectTransform.offsetMin = new Vector2(16, 0);
                 name.rectTransform.offsetMax = new Vector2(-110, 0);
@@ -279,7 +279,7 @@ namespace Retiro
             h.childControlWidth = h.childControlHeight = true;
             var fit = plate.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            var t = UIFactory.Label(plate.transform, "Texto", text, 22, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var t = UIFactory.Label(plate.transform, "Texto", text, 22, Color.white, TextAnchor.MiddleCenter);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             SetOnMap(plate.rectTransform, world, Vector2.zero);
         }
@@ -346,7 +346,7 @@ namespace Retiro
         void ToggleMotion()
         {
             UIState.SetReducedMotion(!UIState.ReducedMotion);
-            hud.ShowToast(UIState.ReducedMotion ? "Animaciones del entorno en pausa. [P] para reanudar" : "Animaciones del entorno reanudadas");
+            hud.ShowToast(UIState.ReducedMotion ? "Las animaciones del entorno están en pausa hasta que vuelvas a pulsar [P]" : "Las animaciones del entorno se han reanudado");
         }
 
         /// <summary>Shrinks the map screen only when the window is smaller than the layout (text stays at 12 px or more).</summary>
@@ -387,7 +387,7 @@ namespace Retiro
             if (open != Screen.Start) return;
             Close();
             Capture();
-            hud.ShowToast("Te damos la bienvenida al <b>Parque del Buen Retiro</b>. Busca los rombos azules");
+            hud.ShowToast("Te damos la bienvenida al Retiro, donde los rombos azules marcan qué ver");
         }
 
         static void Capture()
@@ -411,7 +411,7 @@ namespace Retiro
             mapArrow.localEulerAngles = new Vector3(0, 0, -player.Yaw);
             mapArrow.SetAsLastSibling();
             int seen = PointOfInterest.VisitedCount;
-            mapProgress.text = $"Lugares vistos: {seen} de {PointOfInterest.All.Count}";
+            mapProgress.text = $"Has visto {seen} de {PointOfInterest.All.Count} lugares";
             foreach (var (poi, dot, status) in entries)
             {
                 dot.SetVisited(poi.Visited);

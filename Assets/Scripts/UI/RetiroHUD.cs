@@ -64,7 +64,7 @@ namespace Retiro
             var it = Interactor.Instance;
             it.Viewed += OnViewed;
             it.ViewClosed += () => FadeCard(0, 0.2f);
-            if (FastTravel.Instance) FastTravel.Instance.Arrived += d => ShowToast($"Has llegado a <b>{d.name}</b>");
+            if (FastTravel.Instance) FastTravel.Instance.Arrived += d => ShowToast($"Has llegado a {d.name}");
             foreach (var poi in PointOfInterest.All) AddMinimapIcon(poi);
         }
 
@@ -76,7 +76,7 @@ namespace Retiro
             rt.anchoredPosition = new Vector2(32, -32);
             rt.sizeDelta = new Vector2(500, 0);
             UIFactory.Stack(zonePanel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "Estás en", 22, UIFactory.Muted, style: FontStyle.Bold);
+            UIFactory.Label(rt, "Titulo", "Estás en", 22, UIFactory.Muted);
             zoneText = UIFactory.Label(rt, "Lugar", "", 32, Color.white, style: FontStyle.Bold);
             areaText = UIFactory.Label(rt, "Area", "", 21, UIFactory.Muted);
             var sep = UIFactory.Image(rt, "Separador", null, new Color(1, 1, 1, 0.15f));
@@ -93,9 +93,9 @@ namespace Retiro
             rt.anchoredPosition = new Vector2(-32, -32);
             rt.sizeDelta = new Vector2(440, 0);
             UIFactory.Stack(panel.gameObject, 20, 2);
-            UIFactory.Label(rt, "Titulo", "Lugares vistos", 22, UIFactory.Muted, TextAnchor.UpperRight, FontStyle.Bold);
-            progressText = UIFactory.Label(rt, "Cuenta", "", 34, Color.white, TextAnchor.UpperRight, FontStyle.Bold);
-            hintText = UIFactory.Label(rt, "Atajos", "[M] mapa,  [H] ayuda,  [1]-[0] viajar", 20, UIFactory.Muted, TextAnchor.UpperRight);
+            UIFactory.Label(rt, "Titulo", "Lugares vistos", 22, UIFactory.Muted, TextAnchor.UpperRight);
+            progressText = UIFactory.Label(rt, "Cuenta", "", 34, Color.white, TextAnchor.UpperRight);
+            hintText = UIFactory.Label(rt, "Atajos", "[M] mapa, [H] ayuda y [1] a [0] viajar", 20, UIFactory.Muted, TextAnchor.UpperRight);
         }
 
         void BuildCrosshair()
@@ -127,9 +127,9 @@ namespace Retiro
             promptKey = UIFactory.Image(prompt, "Tecla", UIFactory.Rounded, UIFactory.Accent);
             var kl = promptKey.gameObject.AddComponent<LayoutElement>();
             kl.minWidth = kl.preferredWidth = 40; kl.minHeight = kl.preferredHeight = 40;
-            var keyText = UIFactory.Label(promptKey.transform, "E", "E", 24, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            var keyText = UIFactory.Label(promptKey.transform, "E", "E", 24, new Color(0.05f, 0.08f, 0.11f), TextAnchor.MiddleCenter);
             UIFactory.Stretch(keyText.rectTransform);
-            UIFactory.Label(prompt, "Verbo", "Ver", 26, Color.white, TextAnchor.MiddleLeft, FontStyle.Bold).horizontalOverflow = HorizontalWrapMode.Overflow;
+            UIFactory.Label(prompt, "Verbo", "Ver", 26, Color.white, TextAnchor.MiddleLeft).horizontalOverflow = HorizontalWrapMode.Overflow;
             promptName = UIFactory.Label(prompt, "Lugar", "", 24, Color.white, TextAnchor.MiddleLeft);
             promptName.horizontalOverflow = HorizontalWrapMode.Overflow;
             promptDist = UIFactory.Label(prompt, "Distancia", "", 20, UIFactory.Muted, TextAnchor.MiddleLeft);
@@ -148,7 +148,7 @@ namespace Retiro
             card.anchoredPosition = new Vector2(-40, 0);
             card.sizeDelta = new Vector2(560, 0);
             UIFactory.Stack(panel.gameObject, 30, 8);
-            cardNumber = UIFactory.Label(card, "Numero", "", 22, UIFactory.Muted, style: FontStyle.Bold);
+            cardNumber = UIFactory.Label(card, "Numero", "", 22, UIFactory.Muted);
             cardTitle = UIFactory.Label(card, "Titulo", "", 36, Color.white, style: FontStyle.Bold);
             cardSubtitle = UIFactory.Label(card, "Subtitulo", "", 21, UIFactory.Muted, style: FontStyle.Italic);
             var sep = UIFactory.Image(card, "Separador", null, new Color(1, 1, 1, 0.15f));
@@ -207,7 +207,7 @@ namespace Retiro
 
             // north of the real park: the plan is turned so the pond is axis-aligned
             float n = Layout.northOffset * Mathf.Deg2Rad;
-            var north = UIFactory.Label(view, "Norte", "N", 22, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            var north = UIFactory.Label(view, "Norte", "N", 22, Color.white, TextAnchor.MiddleCenter);
             UIFactory.AddShadow(north);
             north.rectTransform.sizeDelta = new Vector2(30, 30);
             north.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(n), Mathf.Cos(n)) * (minimapSize * 0.5f - 18);
@@ -258,9 +258,9 @@ namespace Retiro
             zonePanel.color = nearEdge ? new Color(0.35f, 0.2f, 0.05f, 0.85f) : UIFactory.PanelColor;
             coordText.text = nearEdge
                 ? "<color=#FFBD4D>Límite de la zona visitable</color>"
-                : $"Coordenadas del plano  X {pos.x:0},  Z {pos.z:0} m";
+                : $"Coordenadas del plano X {pos.x:0}, Z {pos.z:0} m";
             float heading = Zones.Heading(PlayerLocomotion.Instance.Yaw);
-            headingText.text = $"Rumbo  {ZoneTracker.Cardinal(heading)}  {heading:0}°" + (PlayerLocomotion.Instance.IsRunning ? ",  corriendo" : "");
+            headingText.text = $"Rumbo  {ZoneTracker.Cardinal(heading)}  {heading:0}°" + (PlayerLocomotion.Instance.IsRunning ? ", corriendo" : "");
 
             int seen = PointOfInterest.VisitedCount, total = PointOfInterest.All.Count;
             progressText.text = $"{seen} / {total}";
@@ -310,7 +310,7 @@ namespace Retiro
             cardBody.text = poi.description;
             cardFooter.text = "[E], clic o [Esc] para volver al paseo";
             FadeCard(1, 0.3f);
-            if (first) ShowToast($"Lugar visto: <b>{poi.title}</b>  ({PointOfInterest.VisitedCount}/{PointOfInterest.All.Count})");
+            if (first) ShowToast($"Has visto {poi.title} y llevas {PointOfInterest.VisitedCount} de {PointOfInterest.All.Count}");
         }
 
         void FadeCard(float to, float duration)
